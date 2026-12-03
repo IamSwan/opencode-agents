@@ -11,10 +11,15 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 | [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
 | [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, cuts. Read-only. |
 | [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
+| [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reads pages, reports findings with links. Changes no files. |
+| [writer](agents/writer.md) | `claude-agent/opus#low` | Writes or rewrites texts so they read human, or lists the AI writing tics in a text. |
 
 Models follow cost per task times quality: Opus where judgment is the product (planning, design, and reviewing, since
 a missed bug costs more than the extra tokens); Sonnet at high for the token-heavy work of writing code; Haiku for
-mechanical git and doc work.
+mechanical git and doc work and for web lookups. The writer runs Opus at low: prose quality needs the larger model,
+not long reasoning.
+
+`writer` loads the `human-writing` skill, which must be installed in `~/.config/opencode/skills/human-writing/`.
 
 ## Use
 

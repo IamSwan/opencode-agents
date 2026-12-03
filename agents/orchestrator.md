@@ -10,6 +10,8 @@ permissions:
   - { action: subagent, resource: chores, effect: allow }
   - { action: subagent, resource: design, effect: allow }
   - { action: subagent, resource: dev, effect: allow }
+  - { action: subagent, resource: web, effect: allow }
+  - { action: subagent, resource: writer, effect: allow }
   # subagents:end
 ---
 

@@ -11,3 +11,11 @@ $text = $text -replace '(?s)(# subagents:begin[^\n]*\n).*?(  # subagents:end)', 
 $dest = Join-Path $HOME ".config/opencode/agents"
 New-Item -ItemType Directory -Force -Path $dest | Out-Null
 Copy-Item -Path (Join-Path $agents "*.md") -Destination $dest -Force -PassThru | ForEach-Object { "installed $($_.Name)" }
+
+# Skills the agents load, one folder per skill.
+$skillsDest = Join-Path $HOME ".config/opencode/skills"
+New-Item -ItemType Directory -Force -Path $skillsDest | Out-Null
+Get-ChildItem (Join-Path $PSScriptRoot "skills") -Directory | ForEach-Object {
+    Copy-Item -Path $_.FullName -Destination $skillsDest -Recurse -Force
+    "installed skill $($_.Name)"
+}

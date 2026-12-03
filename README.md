@@ -19,7 +19,7 @@ a missed bug costs more than the extra tokens); Sonnet at high for the token-hea
 mechanical git and doc work and for web lookups. The writer runs Opus at low: prose quality needs the larger model,
 not long reasoning.
 
-`writer` loads the `human-writing` skill, which must be installed in `~/.config/opencode/skills/human-writing/`.
+`writer` loads the [`human-writing`](skills/human-writing/SKILL.md) skill. `install.ps1` installs it with the agents.
 
 ## Use
 
@@ -29,13 +29,14 @@ description fits, and does a part itself when none fits. The workers are subagen
 
 ## Install
 
-Copy the agent files into your global OpenCode agents folder:
+Copy the agent files and the skills they use into your global OpenCode folder:
 
 ```powershell
 ./install.ps1
 ```
 
-Or by hand: copy `agents/*.md` to `~/.config/opencode/agents/`. OpenCode picks them up without a restart.
+Or by hand: copy `agents/*.md` to `~/.config/opencode/agents/` and each folder in `skills/` to
+`~/.config/opencode/skills/`. OpenCode picks them up without a restart.
 
 Models use the `claude-agent` provider. Edit the `model:` line in each file if you use another provider.
 

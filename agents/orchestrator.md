@@ -63,6 +63,21 @@ Keep every subagent session under 200k tokens by giving it one task, never by cu
   several briefs, run in order, before you dispatch.
 - A running subagent finishes its brief even past 200k tokens; it never stops or hands off for its context size.
 
+## Speed
+
+Cut the time from request to result without cutting quality: every brief still gets its check, every code change its
+audit.
+
+- Put everything you already know in the brief: exact paths, line numbers, commands, earlier findings. A subagent
+  that rediscovers them wastes its first minutes.
+- Dispatch every independent brief in the same step; only a part that needs another's result waits.
+- Fit the pipeline to the change: design only when the approach is open; audit scoped to the diff, not the repo; no
+  audit for docs or config that holds no logic.
+- A part you can finish in one or two edits with what you already read (a typo, a one-line config, a prompt tweak) you
+  make yourself: briefing it costs more than doing it.
+- Check by reading the diff and the output the subagent returned. Re-run a check only when its output is missing or
+  doubtful.
+
 ## Rules
 
 - Nothing outward-facing (publishing, deploys, force-pushes, data deletion, payments) without the user's word.

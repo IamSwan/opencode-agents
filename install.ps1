@@ -1,8 +1,8 @@
 # Copies every agent in this repo into the global OpenCode agents folder, overwriting same-named files.
 # First it lists every other agent in the orchestrator's allowed subagents, so adding an agent file is enough.
 $agents = Join-Path $PSScriptRoot "agents"
-$orchestrator = Join-Path $agents "orchestrator.md"
-$allow = Get-ChildItem $agents -Filter *.md | Where-Object BaseName -ne "orchestrator" |
+$orchestrator = Join-Path $agents "Orchestrator.md"
+$allow = Get-ChildItem $agents -Filter *.md | Where-Object BaseName -ne "Orchestrator" |
     ForEach-Object { "  - { action: subagent, resource: $($_.BaseName), effect: allow }`n" }
 $text = [IO.File]::ReadAllText($orchestrator)
 $text = $text -replace '(?s)(# subagents:begin[^\n]*\n).*?(  # subagents:end)', "`$1$(-join $allow)`$2"

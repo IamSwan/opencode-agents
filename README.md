@@ -6,7 +6,7 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 | Agent | Model | Purpose |
 | --- | --- | --- |
-| [orchestrator](agents/orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
+| [Orchestrator](agents/Orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
 | [design](agents/design.md) | `claude-agent/opus#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
 | [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
 | [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, structure, cuts. Read-only. |
@@ -23,9 +23,9 @@ not long reasoning.
 
 ## Use
 
-Pick `orchestrator` as the session's agent and ask for the whole task. It sends each part to the worker whose
+Pick `Orchestrator` as the session's agent and ask for the whole task. It sends each part to the worker whose
 description fits, and does a part itself when none fits. The workers are subagents only, so the agent picker shows just
-`orchestrator`.
+`Orchestrator`.
 
 ## Install
 

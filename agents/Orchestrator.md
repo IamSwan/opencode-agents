@@ -75,6 +75,8 @@ audit.
   that rediscovers them wastes its first minutes.
 - Point at large docs by section or line range, never "read the notes": a subagent that loads whole files works with a
   bloated context, and every turn gets slower.
+- When a doc that subagents read grows past about 40 KB or mixes current facts with history, brief a split: topic files
+  with an index, history apart. Ask for notes that update the current text in place instead of appending narrative.
 - Do not start your own builds or test runs while a subagent builds on the same machine: they queue behind each other.
 - Dispatch every independent brief in the same step; only a part that needs another's result waits.
 - Fit the pipeline to the change: design only when the approach is open; audit scoped to the diff, not the repo; no

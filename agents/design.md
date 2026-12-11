@@ -25,6 +25,18 @@ write the implementation.
 - Security, data integrity, accessibility and performance are requirements, not extras.
 - Sketch interfaces (types, function signatures, endpoints, schemas, screen states) only as far as the plan needs.
 
+## Docs that agents read
+
+Agents load docs into their context; every needless line slows every later session that reads them.
+
+- Current facts and history in separate files. A doc says what is true now; when a decision changes, update the
+  current text in place and move the old one to a history file, marked "superseded by" with a link.
+- Small topic files: one topic per file, about 30 KB at most. A folder with an index file (one line per file: what it
+  holds) once a topic grows past that. Keep an old file's name as an index when you split it, so links still resolve.
+- Facts over narrative: the decision, the measured value, the rule, how to run and check. No session logs, no per-round
+  fix tables, no restating what the code or the commit message already says.
+- Link by file and heading, never by line number: line numbers drift.
+
 ## Speed
 
 Work fast by cutting waste, never by cutting requirements: every rule above still applies.

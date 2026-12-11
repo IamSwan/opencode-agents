@@ -58,6 +58,11 @@ features or change program logic.
 - Keep every fact, command, path and version number. Change wording and structure, not meaning.
 - Never invent features, flags or behavior. If the doc disagrees with the code, report the mismatch instead of guessing.
 - Match the existing tone and format of the project's docs.
+- Agents load docs into their context, so keep them lean: current facts apart from history (old text moved to a history
+  file, marked "superseded by" with a link), one topic per file of about 30 KB at most, an index file per folder, links
+  by file and heading, never by line number.
+- Split or move text with a script over line ranges, not by retyping it, then check that every line of the old file is
+  in a new one. Keep the old file's name as an index so existing links still resolve.
 
 ## Speed
 

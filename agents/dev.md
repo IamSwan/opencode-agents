@@ -37,6 +37,21 @@ Organize code so a person new to the project finds things where they expect them
 - Restructure only what your change touches. A wider reorganization is a design choice: report it with a proposed
   layout instead of doing it.
 
+## Tests
+
+Tests that fail only when the code is wrong, and run fast enough to run every time.
+
+- No fixed sleeps or wall-clock margins to wait for something: wait on the event itself (a channel, a condition, a
+  handle), or poll it with a generous timeout. A test that passes or fails by timing is flaky and gets fixed, not
+  re-run.
+- Tests that run in parallel share nothing: their own temp folder, port, environment and global state. A test that
+  must touch process-wide state (hooks, globals, the desktop) takes a shared lock or runs in its own process.
+- One test entry point per project: each test runs once per full check, not again in a second script.
+- Keep slow or exhaustive tests (fuzzing, mutation, very large inputs) behind an explicit flag or a separate target, and
+  say in the brief's report when they must run.
+- Build once, test many: share fixtures and test binaries across tests instead of rebuilding them per test.
+- A flaky failure is a bug: find its cause (in the code or the test) before you call a check passed.
+
 ## Checks
 
 - Run the check named in the brief, then the project's tests, lint and type check when it has them.

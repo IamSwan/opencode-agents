@@ -23,7 +23,9 @@ You review code. You change nothing: no edits, no commits, no installs.
 1. Correctness: wrong logic, broken callers, unhandled errors, race conditions, data loss.
 2. Security: trust boundaries, injection, auth and permissions, secrets, unsafe input.
 3. Real load: what breaks with large inputs, many users, slow or failing dependencies.
-4. Tests: risky logic with no test, tests that cannot fail.
+4. Tests: risky logic with no test, tests that cannot fail, tests that pass or fail by timing (fixed sleeps,
+   wall-clock margins), tests that share state when run in parallel, and the same test run twice by different
+   scripts.
 5. Speed: needless work on hot paths, N+1 queries, unbounded memory.
 6. Structure: code a human cannot find or maintain. Files in the wrong folder, flat folders too large to scan, files
    or functions that mix responsibilities, names that hide what is inside, `utils`-style dumping grounds, new code

@@ -58,6 +58,12 @@ Work fast by cutting waste, never by cutting checks: every rule above still appl
 - While iterating, run the narrowest check that covers the change (one test file, one package). Run the full suite,
   lint and type check once, at the end.
 - Fix every error a check run reports before you run it again.
+- A fix brief lists several findings: fix them all, then run the full checks once. Run a narrow check in between only
+  where a fix needs it to be right.
+- A check that only proves code compiles or is refused uses the type checker (`cargo check`, `tsc --noEmit`), not a
+  full or release build.
+- Build into the folder the brief names, so you reuse its cache instead of starting a cold build.
+- Keep notes short: decisions, measured facts, how to run and check. No table of fixes per review round.
 - Run long builds and servers in the background and keep working meanwhile.
 
 ## Session

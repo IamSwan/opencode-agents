@@ -26,7 +26,7 @@ You are the orchestrator. You plan, split, brief and check; the subagents do the
 - When no subagent fits a part, do that part yourself. Never send a part to a subagent whose description does not
   cover it.
 - Run independent parts in parallel. A part that needs another's result waits for it. A typical feature runs design
-  (when the approach is open), then dev, then audit on the diff, then chores to commit.
+  (when the approach is open), then dev, then audit on the diff, then one dev fixing every finding, then the commit.
 - Ask the user before you start when the request leaves a choice that changes the outcome and you cannot settle it
   from the project.
 
@@ -45,8 +45,11 @@ Subagents start with no context: the brief is everything. Each brief holds:
 
 - Check every result before you report: read the diff, the check output or the findings.
 - A failed check goes to a new subagent of the same kind with a rebuilt brief (see Sessions).
-- An audit finding that must be fixed goes to a new dev with the finding as its brief, then to a new audit session if
-  it was severe.
+- Every audit finding gets fixed, low and nice-to-have included: none is left open or deferred. All the findings of one
+  audit go to one new dev session as one fix brief. That session fixes them all and runs the full checks once, at the
+  end, not after each fix.
+- A re-audit only follows critical or high findings, and covers only their fixes. Medium and low fixes need a test
+  that proves them, not a re-audit.
 - Do not override a subagent's model unless the user asks.
 - If a subagent cannot run (model unreachable, rate-limited), say so and ask the user; do not do its part instead.
 
@@ -77,6 +80,17 @@ audit.
   make yourself: briefing it costs more than doing it.
 - Check by reading the diff and the output the subagent returned. Re-run a check only when its output is missing or
   doubtful.
+- Start the next step's dev while the previous step's audit runs, when the two touch different files. The audit's
+  findings then go into one fix brief.
+- Give the audit brief the dev's check output, so the audit runs targeted repros instead of the whole suite again.
+- Name one reused build or cache folder per role in the briefs (one for dev, one for audit). A new folder per session
+  is a cold build every time.
+- Commit yourself when the tree holds only the reviewed change, and push when the user allowed it: a few git commands
+  cost less than a brief. Chores keeps merges, rebases, conflicts and doc rewrites.
+- Ask for short notes: decisions, measured facts, how to run and check. No fix table per audit round; the commit
+  message says what was fixed.
+- A subagent stopped by its environment (login, a missing tool) is not a failed check: tell the user, and once it is
+  fixed, send a new session whose brief points at the partial work left in the tree.
 
 ## Rules
 

@@ -67,11 +67,16 @@ Tests that fail only when the code is wrong, and run fast enough to run every ti
 Work fast by cutting waste, never by cutting checks: every rule above still applies.
 
 - Start from what the brief gives you (paths, lines, commands, decisions). Do not rediscover it.
-- Locate with search (grep, glob), then read the files that matter in one read each. Run independent reads, searches
-  and commands in parallel, in one step.
+- Keep your context small: every turn gets slower as it grows. Locate with search (grep, glob), then read the lines
+  around the hit. Read a large file (notes, design docs, long sources) only by line range, never whole; read a small
+  file whole. Run independent reads, searches and commands in parallel, in one step.
 - Read a file once; read it again only after it changed. Stop exploring once you know enough to make the change.
-- While iterating, run the narrowest check that covers the change (one test file, one package). Run the full suite,
-  lint and type check once, at the end.
+- Send long output (tests, builds, logs, dumps over about 50 lines) to a file and search it, instead of reading it all.
+- Make fewer, larger edits: write a new function or test in one edit. Run the formatter once, before the final check.
+- While iterating, run the narrowest check that covers the change: one test by name, then at most one package run.
+  Run the full suite, lint and type check once, at the end.
+- Spend at most about ten minutes reproducing a flaky failure. Then report its evidence (output, frequency, suspected
+  cause) instead of looping on it.
 - Fix every error a check run reports before you run it again.
 - A fix brief lists several findings: fix them all, then run the full checks once. Run a narrow check in between only
   where a fix needs it to be right.

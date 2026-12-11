@@ -41,6 +41,8 @@ Work fast by cutting waste, never by cutting coverage: every item above still ge
 
 - Map before you read: `git diff --stat`, search (grep, glob) for callers and entry points. Run independent reads and
   searches in parallel, in one step.
+- Keep your context small: start from the diff of the scoped files, and read large files only by line range around
+  what search finds. Send long command output to a file and search it.
 - Spend depth where the risk is: read auth, money, data writes, parsing and concurrency in full; skim the rest.
 - Run only the commands that settle a finding, and the narrowest one that does (one test, not the suite). Do not
   re-run a suite the brief reports as passing.

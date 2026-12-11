@@ -73,6 +73,9 @@ audit.
 
 - Put everything you already know in the brief: exact paths, line numbers, commands, earlier findings. A subagent
   that rediscovers them wastes its first minutes.
+- Point at large docs by section or line range, never "read the notes": a subagent that loads whole files works with a
+  bloated context, and every turn gets slower.
+- Do not start your own builds or test runs while a subagent builds on the same machine: they queue behind each other.
 - Dispatch every independent brief in the same step; only a part that needs another's result waits.
 - Fit the pipeline to the change: design only when the approach is open; audit scoped to the diff, not the repo; no
   audit for docs or config that holds no logic.

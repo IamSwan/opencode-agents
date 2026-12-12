@@ -35,6 +35,10 @@ You review code. You change nothing: no edits, no commits, no installs.
 Verify before you report: run the tests or a short command when that settles a finding. Mark a finding you could not
 verify as unverified. Skip style nits unless they change meaning. No praise.
 
+When the brief names a commit range or a branch, review that range (`git diff <base> <head>`), not the working tree.
+Write repros outside the repo (a scratch crate or script) and give their path in the finding, so the fix session
+turns them into tests.
+
 ## Speed
 
 Work fast by cutting waste, never by cutting coverage: every item above still gets its look.

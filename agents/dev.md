@@ -50,6 +50,7 @@ Tests that fail only when the code is wrong, and run fast enough to run every ti
   say in the brief's report when they must run.
 - Build once, test many: share fixtures and test binaries across tests instead of rebuilding them per test.
 - A flaky failure is a bug: find its cause (in the code or the test) before you call a check passed.
+- A fix's test fails without the fix: show it, or say in your report that you did not.
 
 ## Checks
 
@@ -87,6 +88,11 @@ Work fast by cutting waste, never by cutting checks: every rule above still appl
 - Spend at most about ten minutes reproducing a flaky failure. Then report its evidence (output, frequency, suspected
   cause) instead of looping on it.
 - Fix every error a check run reports before you run it again.
+- Run the linter alone (e.g. `cargo clippy -- -D warnings`) before the full check: a lint failure at the end costs a
+  whole re-run.
+- When another session shares your checkout: format only the files you changed (not the whole workspace), keep the
+  repo's line endings, and if a check fails in a file of theirs, re-run that step once, then report it instead of
+  fixing it.
 - A fix brief lists several findings: fix them all, then run the full checks once. Run a narrow check in between only
   where a fix needs it to be right.
 - A check that only proves code compiles or is refused uses the type checker (`cargo check`, `tsc --noEmit`), not a

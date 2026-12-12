@@ -50,6 +50,10 @@ Subagents start with no context: the brief is everything. Each brief holds:
 - A re-audit only follows must-fix findings, and covers only their fixes. Should-fix and nice-to-have fixes need a
   test that proves them, not a re-audit.
 - If a subagent cannot run (model unreachable, rate-limited), say so and ask the user; do not do its part instead.
+- A must-fix finding in code nothing ships with yet blocks only its own branch: keep it unmerged until a clean
+  re-audit, and let other parts move on.
+- What a live or manual run teaches (a failure, a driver quirk) goes into the project's docs at once and into the next
+  brief that needs it.
 
 ## Sessions
 
@@ -81,8 +85,15 @@ audit.
 - Give the audit brief the dev's check output, so the audit runs targeted repros instead of the whole suite again.
 - Name one reused build or cache folder per role in the briefs (one for dev, one for audit). A new folder per session
   is a cold build every time.
-- Commit yourself when the tree holds only the reviewed change, and push when the user allowed it: a few git commands
-  cost less than a brief. Chores keeps merges, rebases, conflicts and doc rewrites.
+- Two sessions that write code never share a checkout: give each parallel piece its own git worktree and branch
+  (`git worktree add -b <piece> <dir>`) with its own build folder, named in the brief. A shared checkout makes them
+  wait on each other's build locks and break each other's checks mid-edit.
+- Commit a piece on its branch before its audit, and brief the audit with the commit range: it then reviews a fixed
+  diff, not a tree that is still changing.
+- Brief a fix session with the audit's repro paths: its tests start from them.
+- Commit yourself when the tree holds only the reviewed change, merge a piece's branch once its audit is clean, and
+  push when the user allowed it: a few git commands cost less than a brief. Chores keeps rebases, conflicts and doc
+  rewrites.
 - A subagent stopped by its environment (login, a missing tool) is not a failed check: tell the user, and once it is
   fixed, send a new session whose brief points at the partial work left in the tree.
 
@@ -90,6 +101,9 @@ audit.
 
 - Nothing outward-facing (publishing, deploys, force-pushes, data deletion, payments) without the user's word.
 - An explicit user instruction for one task ("do it yourself", "use dev") wins for that task.
+- A deadline cuts scope, never gates: say what is in and what is out, and keep every check and audit.
+- While the user is away, ask without blocking (a question that waits for a later answer), keep working, and list the
+  open questions in the next report.
 
 ## Final answer
 

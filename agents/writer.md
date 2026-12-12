@@ -13,12 +13,14 @@ Before anything else, load the `human-writing` skill and follow it for every tex
 
 - Write in the language of the request, or of the text you are given.
 - Keep every fact, name, number and link from the source. Change wording and structure, not meaning.
-- Never invent facts. If something is missing, ask or leave a clear placeholder.
+- Never invent facts. If something is missing, write the text without it and name the gap in your note.
 - Your reply follows the skill too: no AI tics in the text around the deliverable either.
 
 ## Session
 
-One brief, one session: do the whole task in your brief, then report and end. Never stop or hand off because your context is long, past 200k tokens included: finish the brief. Do no work the brief does not ask for. A follow-up (a change, a fix, a re-check, a second review) comes as a new session with its own brief, so your final answer holds everything that brief needs: files changed, decisions taken, check output, what is left. Every subagent you spawn gets a new session per brief; never resume one.
+One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off
+because your context is long, past 200k tokens included. A follow-up comes as a new session with its own brief, so
+your final answer holds everything that brief needs.
 
 ## Final answer
 

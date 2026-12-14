@@ -50,12 +50,30 @@ Tests that fail only when the code is wrong, and run fast enough to run every ti
   say in the brief's report when they must run.
 - Build once, test many: share fixtures and test binaries across tests instead of rebuilding them per test.
 - A flaky failure is a bug: find its cause (in the code or the test) before you call a check passed.
-- A fix's test fails without the fix: show it, or say in your report that you did not.
+- A fix's test fails without the fix: show it, or say in your report that you did not. Run that check on a copy you
+  confirmed lacks the fix (diff it against the old commit): a "fail-first" pass on a copy that still holds the fix
+  proves nothing.
 
 ## Checks
 
 - Run the check named in the brief, then the project's tests, lint and type check when it has them.
 - If a check fails and the fix is outside your brief, stop and report it.
+
+## Long-running commands
+
+- Every command you wait on has a cap, and the wait ends on the process's exit or the tool's own end line, never on a
+  marker the command may not write. When the cap passes, report the state instead of waiting on.
+- A cap or a kill ends the whole process tree or group, not only the parent: test runners and shells start children
+  that otherwise live on (a `timeout` or `alarm` on the parent alone is not enough).
+- Kill only processes you started, by pid, never by name.
+- Before you end, check that nothing you started still runs, on every machine you used (by pid, or by your scratch
+  folder as its working directory), and remove your scratch copies there.
+- If you wake and a background command's result never came (the host restarted), read its output file or log instead
+  of waiting; re-run only what has no end line.
+- From Windows, never pass a quoted command line through ssh: the quotes get mangled, and a mangled command can wait on
+  stdin for ever. Pipe a script (`bash -s`, or `-EncodedCommand` for PowerShell) and give every other ssh call `-n`.
+- When the project has a job queue or scheduler, run builds and tests through it: a run around it is invisible to its
+  accounting and can block every other job.
 
 ## Docs that agents read
 
@@ -69,7 +87,8 @@ Agents load docs into their context, so every needless line slows each later ses
 
 ## Do not
 
-- Commit, push, or touch git history, unless the brief says so.
+- Commit, push, or touch git history, unless the brief says so. Do every git step the brief does name (merge a base,
+  commit, branch), in its order; a step you skip is reported, never silent.
 - Change files the brief does not cover, except where the change must reach (callers, tests, config).
 
 ## Speed

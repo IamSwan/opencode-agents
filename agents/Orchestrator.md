@@ -54,11 +54,19 @@ Subagents start with no context: the brief is everything. Each brief holds:
   re-audit, and let other parts move on.
 - What a live or manual run teaches (a failure, a driver quirk) goes into the project's docs at once and into the next
   brief that needs it.
+- Watch for stalls: a subagent idle past its job's expected end may be waiting on the wrong signal, and a process can
+  outlive the session that started it. Read the job's real state yourself (its log, its process, the queue), then wake
+  the subagent with the result or end the leftover process.
+- After the host restarts, every session's background commands are gone and no result will wake them: check each
+  running subagent and send it what it needs to resume (where its runs stand, what to re-run).
 
 ## Sessions
 
 - One session does one brief, once. Never send a finished session a second task, a change or a fix; never resume a
-  session (no session id).
+  finished session (no session id). A running session may get a short note that changes how it works (a restart, a new
+  tool path, a wait that cannot end), never a new task.
+- Every brief that runs builds or tests names how they run: the project's queue or scheduler when it has one, the
+  machine, the time cap.
 - Every follow-up is a new subagent with a rebuilt, self-contained brief: a change the user asks for, a failed check
   (to the same kind of subagent), the audit findings to fix, a re-audit, the commit. The new brief carries what the
   earlier sessions returned that this task needs (files changed, decisions, check output, what failed), never

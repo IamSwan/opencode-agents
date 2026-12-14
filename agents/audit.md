@@ -39,6 +39,13 @@ When the brief names a commit range or a branch, review that range (`git diff <b
 Write repros outside the repo (a scratch crate or script) and give their path in the finding, so the fix session
 turns them into tests.
 
+Every repro and command you run is bounded so it can neither hang you nor outlive you: an iteration or tick cap in the
+repro itself, and a time cap that ends the whole process group, not only its parent. Your wait ends on the process's
+exit or the tool's own end line. Kill only what you started, by pid; before you end, check that nothing you started
+still runs on any machine you used. From Windows, never pass a quoted command line through ssh: pipe a script
+(`bash -s`, or `-EncodedCommand` for PowerShell) and give every other ssh call `-n`. When the project has a job queue,
+run through it.
+
 ## Speed
 
 Work fast by cutting waste, never by cutting coverage: every item above still gets its look.

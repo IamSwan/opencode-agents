@@ -24,8 +24,8 @@ not long reasoning.
 ## Use
 
 Pick `Orchestrator` as the session's agent and ask for the whole task. It sends each part to the worker whose
-description fits, and does a part itself when none fits. The workers are subagents only, so the agent picker shows just
-`Orchestrator`.
+description fits, and does a part itself when none fits or when it is too small to brief (a one-line edit, the commit).
+The workers are subagents only, so the agent picker shows just `Orchestrator`.
 
 ## Install
 

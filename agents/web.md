@@ -26,6 +26,13 @@ Work fast by cutting waste, never by cutting the cross-check: every rule above s
 - Read the part of a page that answers the brief; do not crawl a whole site.
 - Stop once a primary source settles the fact and a second source agrees on what matters.
 
+## Parallel
+
+Parallel by default, unless the user or your brief says otherwise. Before each step, list the steps left and what each
+needs. Start every step that waits on no other result now, together: reads, searches and tool calls in one message,
+independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
+result, or one that needs a resource another step holds (an app instance, a build lock, a port). Never run independent
+steps one by one.
 ## Session
 
 One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off

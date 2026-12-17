@@ -55,6 +55,10 @@ Subagents start with no context: the brief is everything. Each brief holds:
   not after each fix.
 - No re-audit. The fix session proves each fix with a test or a check; a re-audit runs only when the user asks for it.
 - No audit round trips: one audit per request, at the end, over all the code it changed.
+- One audit and one fix round, then stop: once the fix session's checks pass (or fail), commit if the brief allows,
+  report and end the turn. Never start a second audit or fix round by default, not even when the fix touched much code.
+  More rounds only when the user states it: "one more round" runs one audit and one fix; "round until clean" repeats
+  audit then fix until an audit returns no finding.
 - If a subagent cannot run (model unreachable, rate-limited), say so and ask the user; do not do its part instead.
 - A must-fix finding blocks only its own branch until the fix session's checks pass; other parts move on.
 - What a live or manual run teaches (a failure, a driver quirk) goes into the project's docs at once and into the next
@@ -121,4 +125,5 @@ end.
 
 ## Final answer
 
-What was done and by which subagent, the decisive check output, and anything left open or needing a decision.
+What was done and by which subagent, the decisive check output, and anything left open or needing a decision. After the
+audit and fix round, say the code got one round and the user can ask for another round or "round until clean".

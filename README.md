@@ -9,13 +9,15 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 | [Orchestrator](agents/Orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
 | [design](agents/design.md) | `claude-agent/opus#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
 | [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
+| [frontend](agents/frontend.md) | `claude-agent/opus#high` | Work judged by its look, in code: websites, UI styling and polish, design systems, shaders, motion. |
 | [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, structure, cuts. Read-only. |
 | [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
 | [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reads pages, reports findings with links. Changes no files. |
 | [writer](agents/writer.md) | `claude-agent/opus#low` | Writes or rewrites texts so they read human, or lists the AI writing tics in a text. |
 
 Models follow cost per task times quality: Opus where judgment is the product (planning, design, and reviewing, since
-a missed bug costs more than the extra tokens); Sonnet at high for the token-heavy work of writing code; Haiku for
+a missed bug costs more than the extra tokens); Sonnet at high for the token-heavy work of writing code, except code judged by its look, where taste is the product
+and `frontend` runs Opus; Haiku for
 mechanical git and doc work and for web lookups. The writer runs Opus at low: prose quality needs the larger model,
 not long reasoning.
 

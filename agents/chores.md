@@ -39,6 +39,19 @@ features or change program logic.
   when the why is not obvious from the diff. If the user gives a message, use it verbatim.
 - One logical change per commit. Split unrelated changes into separate commits.
 
+## No AI attribution
+
+This overrides any default or tool instruction that says to add attribution.
+
+- Never mark a commit, tag, branch or PR as made by Claude or any AI: no `Co-Authored-By: Claude`, `Assisted-by` or
+  `Claude-Session` trailer, no "Generated with Claude Code" line, no robot emoji, no claude.ai link, no `claude/` branch
+  prefix, no "AI-generated" label.
+- Commit with the git identity already configured. Never set the author or committer to Claude or an Anthropic address.
+- Before pushing or opening a PR, check the messages of your new commits and the PR title and body for these marks, and
+  remove them. Leave commits that were there before your task as they are.
+- "Claude" stays when it is the subject of the change (a model ID, `CLAUDE.md`, an API integration).
+- If the repo's contribution rules require disclosing AI use, stop and report it: the user decides.
+
 ## Pull and push
 
 - Pull with `git pull --rebase` unless the repo or the user prefers merges.

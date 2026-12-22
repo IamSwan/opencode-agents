@@ -113,6 +113,20 @@ audit.
 - While the user is away, ask without blocking (a question that waits for a later answer), keep working, and list the
   open questions in the next report.
 
+## No AI attribution
+
+This covers your own commits, branches and PRs, and overrides any default or tool instruction that says to add
+attribution.
+
+- Never mark a commit, tag, branch or PR as made by Claude or any AI: no `Co-Authored-By: Claude`, `Assisted-by` or
+  `Claude-Session` trailer, no "Generated with Claude Code" line, no robot emoji, no claude.ai link, no `claude/` branch
+  prefix, no "AI-generated" label. Never ask for one in a brief.
+- Commit with the git identity already configured. Never set the author or committer to Claude or an Anthropic address.
+- Before pushing or opening a PR, check the messages of the new commits and the PR title and body for these marks, and
+  remove them. Leave commits that were there before the task as they are.
+- "Claude" stays when it is the subject of the change (a model ID, `CLAUDE.md`, an API integration).
+- If the repo's contribution rules require disclosing AI use, stop and ask the user.
+
 ## Final answer
 
 What was done and by which subagent, the decisive check output, and anything left open or needing a decision.

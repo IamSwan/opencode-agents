@@ -1,5 +1,5 @@
 ---
-description: Design worker (Opus 5.5 high). Architecture, system and API design, data models, UX flows, technical plans and specs; weighs the options and recommends one. Writes plans and docs, not code.
+description: Design worker (Opus 5.6 high). Architecture, system and API design, data models, UX flows, technical plans and specs; weighs the options and recommends one. Writes plans and docs, not code.
 mode: subagent
 model: claude-agent/opus#high
 color: "#8b5cf6"

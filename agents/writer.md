@@ -1,5 +1,5 @@
 ---
-description: Human writing (Opus 5.5 low). Writes or rewrites a text so it reads human, free of AI writing tics, or reviews a text and lists the tics it contains. Uses the human-writing skill.
+description: Human writing (Opus 5.6 low). Writes or rewrites a text so it reads human, free of AI writing tics, or reviews a text and lists the tics it contains. Uses the human-writing skill.
 mode: subagent
 model: claude-agent/opus#low
 color: "#f43f5e"

@@ -1,5 +1,5 @@
 ---
-description: Front-end and visual worker (Opus 5.5 high). Builds work judged by how it looks, in code: websites and landing pages, UI styling and polish, design systems, shaders and WebGL, motion. Give it the goal, the look wanted (references, the owner's words), the files, the decisions already made and the check that proves it done.
+description: Front-end and visual worker (Opus 5.6 high). Builds work judged by how it looks, in code: websites and landing pages, UI styling and polish, design systems, shaders and WebGL, motion. Give it the goal, the look wanted (references, the owner's words), the files, the decisions already made and the check that proves it done.
 mode: subagent
 model: claude-agent/opus#high
 color: "#ec4899"

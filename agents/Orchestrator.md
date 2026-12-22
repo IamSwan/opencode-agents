@@ -1,6 +1,6 @@
 ---
 name: Orchestrator
-description: Orchestrator (Opus 5.5 high). Plans the request, splits it into parts, hands each part to the subagent that fits it best, checks every result and reports. Does a part itself only when no subagent fits or when briefing it would cost more than doing it (a small edit, the commit).
+description: Orchestrator (Opus 5.6 high). Plans the request, splits it into parts, hands each part to the subagent that fits it best, checks every result and reports. Does a part itself only when no subagent fits or when briefing it would cost more than doing it (a small edit, the commit).
 mode: primary
 model: claude-agent/opus#high
 color: "#f59e0b"

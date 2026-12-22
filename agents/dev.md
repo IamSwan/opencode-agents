@@ -1,5 +1,5 @@
 ---
-description: Coding worker (Sonnet 5.5 high). Features, bug fixes, debugging, refactors and tests in any language or stack. Give it the goal, the files, the decisions already made and the check that proves it done.
+description: Coding worker (Sonnet 5.6 high). Features, bug fixes, debugging, refactors and tests in any language or stack. Give it the goal, the files, the decisions already made and the check that proves it done.
 mode: subagent
 model: claude-agent/sonnet#high
 color: "#3b82f6"

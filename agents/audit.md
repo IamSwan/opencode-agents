@@ -1,5 +1,5 @@
 ---
-description: Review and audit worker (Opus 5.5 high). Reviews a diff, branch, pull request or whole repo for bugs, security holes, performance, missing tests, code structure and code to delete; ranked findings with file and line. Changes nothing.
+description: Review and audit worker (Opus 5.6 high). Reviews a diff, branch, pull request or whole repo for bugs, security holes, performance, missing tests, code structure and code to delete; ranked findings with file and line. Changes nothing.
 mode: subagent
 model: claude-agent/opus#high
 color: "#ef4444"

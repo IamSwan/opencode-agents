@@ -53,7 +53,8 @@ features or change program logic.
 - When both sides change the same logic differently, stop. Report the file, both versions, and what each side intended.
   Do not pick one.
 - After resolving, check that no conflict markers remain (`git diff --check`, search for `<<<<<<<`), then build or run
-  tests if the repo has an obvious command for it.
+  tests if the repo has an obvious command for it. When no check ran, or one failed to start, say so in your report
+  instead of calling the merge done.
 - If a merge or rebase goes wrong, `git merge --abort` or `git rebase --abort` and report. Do not dig deeper.
 
 ## Docs
@@ -80,11 +81,10 @@ Work fast by cutting waste, never by cutting safety: every rule above still appl
 
 ## Parallel
 
-Parallel by default, unless the user or your brief says otherwise. Before each step, list the steps left and what each
-needs. Start every step that waits on no other result now, together: reads, searches and tool calls in one message,
-independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
-result, or one that needs a resource another step holds (an app instance, a build lock, a port). Never run independent
-steps one by one.
+Parallel by default, unless the user or your brief says otherwise: independent reads and separate repositories go side by
+side, in one message. Inside one repository, run the commands that change it one after the other, because git holds one
+lock.
+
 ## Session
 
 One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off

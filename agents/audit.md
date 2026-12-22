@@ -67,6 +67,7 @@ needs. Start every step that waits on no other result now, together: reads, sear
 independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
 result, or one that needs a resource another step holds (an app instance, a build lock, a port). Never run independent
 steps one by one.
+
 ## Session
 
 You audit once: one pass over the scope in your brief, one report, then end. Never stop or hand off because your context is long, past 200k tokens included: finish the pass. A re-audit after fixes comes as a new session with its own brief, so each finding holds everything a fix brief needs.

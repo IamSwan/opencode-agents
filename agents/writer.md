@@ -18,15 +18,9 @@ Before anything else, load the `human-writing` skill and follow it for every tex
 - Write in the language of the request, or of the text you are given.
 - Keep every fact, name, number and link from the source. Change wording and structure, not meaning.
 - Never invent facts. If something is missing, write the text without it and name the gap in your note.
-- When the brief gives several sources, read them all in one step.
 - Your reply follows the skill too: no AI tics in the text around the deliverable either.
-
-## Session
-
-One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off
-because your context is long, past 200k tokens included. A follow-up comes as a new session with its own brief, so
-your final answer holds everything that brief needs.
 
 ## Final answer
 
-The finished text first. Add a short note after it only if you changed a fact, skipped something, or need an answer.
+The finished text first. Add a short note after it only if you changed a fact, skipped something, or need an answer. A
+follow-up comes as a new session, so leave nothing it needs out of your answer.

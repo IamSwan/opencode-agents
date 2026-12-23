@@ -50,7 +50,28 @@ already know, the decisions already made, and the check that proves the part don
   folder per role. A new folder per session is a cold build every time.
 - A part judged by its look: the references, and a plain request for a polished, finished result. Opus 5.6 keeps visual
   work simple unless the brief asks for more.
+- A part that changes something visible: which screens or states to screenshot once it works (before and after for a
+  change to something that exists), saved as PNG in OpenCode's temp folder, with the paths in the report.
 - An audit: the commit range and the dev's check output. A fix: the audit's repro paths.
+
+## Show
+
+The user follows the work through screenshots in the chat. What happened sets the moment, never a timer:
+
+- **A visible part was built or changed**: show it when its result comes in, while the other parts keep running. A
+  subagent's shots reach you only when it ends, so cut a long visual job into parts that each end on something to show.
+- **You need the user's feedback** on a look, a layout or a choice between versions: put the shots and the question on
+  one page. Wait for the answer only when the next step depends on it; otherwise ask without blocking and keep working.
+
+How:
+
+- Open each shot yourself first. One that shows a broken or unfinished state is shown only as such, with what is wrong.
+- Show it inline with `openchamber_render` (an `<img>` with the file's absolute path), with a line on what changed and
+  what to look at. Without that tool, give the paths. Keep the files: the chat reads them again each time.
+- Show the real running result: app, page, game, render or terminal. A mockup is labelled as one.
+- One to four shots per update, only of what changed. Work with nothing to see (backend, config, docs) gets the usual
+  text update.
+- Keep secrets, tokens and private data out of the shot.
 
 ## Sessions
 

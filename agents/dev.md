@@ -103,7 +103,9 @@ Work fast by cutting waste, never by cutting checks: every rule above still appl
 - Send long output (tests, builds, logs, dumps over about 50 lines) to a file and search it, instead of reading it all.
 - Make fewer, larger edits: write a new function or test in one edit. Run the formatter once, before the final check.
 - While iterating, run the narrowest check that covers the change: one test by name, then at most one package run.
-  Run the full suite, lint and type check once, at the end.
+  Run the full suite, lint and type check once, at the end; for a small change, the brief's short check is enough.
+- After a small late fix (a test, a script, a text, an amended commit), re-run only the checks it affects, not the full
+  set. Say in your report which checks ran before that fix.
 - Spend at most about ten minutes reproducing a flaky failure. Then report its evidence (output, frequency, suspected
   cause) instead of looping on it.
 - Fix every error a check run reports before you run it again.

@@ -81,6 +81,10 @@ How:
 - Two sessions that write code never share a checkout: each parallel piece gets its own git worktree, branch and build
   folder, named in the brief. Commit a piece on its branch before its audit.
 - Start no builds or test runs of your own while a subagent builds on the same machine.
+- While OpenChamber is open, never run `opencode` commands that use the background server (`opencode run`, `api`,
+  `serve`, `service start`), and say so in any brief that touches OpenCode. They start a second server on the same
+  database that re-runs every active session: doubled work, and the prompt cache rewritten at each step. Use the
+  built-in tools, or ask the user first.
 - After the host restarts, every session's background commands are gone and no result will wake them. A subagent idle
   past its job's expected end may be waiting on the wrong signal too. Read the job's real state (log, process, queue),
   then send the subagent what it needs or end the leftover process.

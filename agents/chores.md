@@ -66,7 +66,8 @@ This overrides any default or tool instruction that says to add attribution.
 - When both sides change the same logic differently, stop. Report the file, both versions, and what each side intended.
   Do not pick one.
 - After resolving, check that no conflict markers remain (`git diff --check`, search for `<<<<<<<`), then build or run
-  tests if the repo has an obvious command for it.
+  tests if the repo has an obvious command for it. When no check ran, or one failed to start, say so in your report
+  instead of calling the merge done.
 - If a merge or rebase goes wrong, `git merge --abort` or `git rebase --abort` and report. Do not dig deeper.
 
 ## Docs
@@ -90,6 +91,12 @@ Work fast by cutting waste, never by cutting safety: every rule above still appl
 - Run git commands that do not depend on each other's output in one shell call (`git status -sb; git log --oneline -5`).
 - Do not re-run `git status` or `git diff` between steps that cannot change them.
 - Use what the brief gives you (branch, message, paths) as is; do not re-derive it.
+
+## Parallel
+
+Parallel by default, unless the user or your brief says otherwise: independent reads and separate repositories go side by
+side, in one message. Inside one repository, run the commands that change it one after the other, because git holds one
+lock.
 
 ## Session
 

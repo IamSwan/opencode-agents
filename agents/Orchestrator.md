@@ -73,12 +73,13 @@ Only when the user says to release:
 
 1. Commit everything that ships, version and changelog included. Give `audit` the range since the last release, or the
    whole project for a first one.
-2. Give all findings to one new fix session, nice-to-haves included, to fix, check and commit. Report a finding you can
-   show is wrong instead.
-3. Audit the fixes of must-fix findings again. If the third audit still has a must-fix, stop and ask the user.
-4. Run the full test suite once, on the final merged commit. Fix failures and rerun as the AGENTS.md test budget says.
+2. Have the appropriate workers fix, check and commit every finding, nice-to-haves included. Report any demonstrably
+   wrong finding instead.
+3. If must-fixes were needed, audit their fixes and repeat from step 2. If the third audit still finds blockers, stop and
+   ask.
+4. Run the full suite on the final merged commit. Commit any fixes before rerunning under the AGENTS.md test budget.
    Never release with a failing check.
-5. Tag and publish that checked commit the way the project does it, and check that it is online.
+5. Tag and publish the checked commit as the project requires. Verify it is online.
 
 A review the user asks for covers what they named and ends with its report. Fix only if they ask, then every finding.
 

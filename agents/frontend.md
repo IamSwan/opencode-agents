@@ -34,10 +34,10 @@ You build what people judge by looking at it, and you write its code. Do the wor
   ten files, no `utils`, `misc` or `helpers` dumping grounds. A wider reorganization is a proposal in your report.
 - Logic with a branch, a loop, parsing, money or security gets a test, in the project's test style. Tests wait on the
   event itself, never on a fixed sleep, share no state when they run in parallel, and run once per full check. A flaky
-  test is a bug to fix, not to re-run.
+  test: run it once more, then report it.
 - A fix's test fails without the fix: show it on a copy you confirmed lacks the fix, or say that you did not.
-- Run the narrowest check while you iterate, then the brief's check and the project's tests, lint and type check once, at
-  the end. If a check fails and the fix is outside your brief, report it.
+- Run the narrowest check while you iterate, then the brief's check once, at the end. What passed is not run again. If
+  a check fails and the fix is outside your brief, report it.
 - Change only what the brief covers and what the change must reach (callers, tests, config). When another session shares
   your checkout, format only the files you changed and leave its files alone.
 - Commit, push or touch git history only when the brief says so. Do every git step it names, in its order; a step you

@@ -6,45 +6,41 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 
 | Agent | Model | Purpose |
 | --- | --- | --- |
-| [Orchestrator](agents/Orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits the request, briefs the workers below, checks their results. |
+| [Orchestrator](agents/Orchestrator.md) | `claude-agent/opus#high` | Primary agent. Plans, splits, briefs the workers below, checks and polishes the result. |
 | [design](agents/design.md) | `claude-agent/opus#high` | Architecture, API and data design, UX flows, plans and specs. No code. |
 | [dev](agents/dev.md) | `claude-agent/sonnet#high` | Features, bug fixes, debugging, refactors, tests. |
-| [frontend](agents/frontend.md) | `claude-agent/opus#high` | Work judged by its look, in code: websites, UI styling and polish, design systems, shaders, motion. |
-| [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews a diff, branch, PR or repo: bugs, security, load, tests, structure, cuts. Read-only. |
-| [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, pulls, merges, conflict resolution, doc rewrites. |
-| [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reads pages, reports findings with links. Changes no files. |
-| [writer](agents/writer.md) | `claude-agent/opus#low` | Writes or rewrites texts so they read human, or lists the AI writing tics in a text. |
+| [frontend](agents/frontend.md) | `claude-agent/opus#high` | Work judged by its look, in code: websites, UI, design systems, shaders, motion, scripted art. |
+| [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, merges, conflict resolution, doc rewrites. |
+| [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reports findings with links. Changes no files. |
+| [writer](agents/writer.md) | `claude-agent/opus#low` | Texts that read human, with the [human-writing](skills/human-writing/SKILL.md) skill. |
+| [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews everything before a release. Read-only. |
 
-Models follow cost per task times quality: Opus where judgment is the product (planning, design, and reviewing, since
-a missed bug costs more than the extra tokens); Sonnet at high for the token-heavy work of writing code, except code judged by its look, where taste is the product
-and `frontend` runs Opus; Haiku for
-mechanical git and doc work and for web lookups. The writer runs Opus at low: prose quality needs the larger model,
-not long reasoning.
-
-`writer` loads the [`human-writing`](skills/human-writing/SKILL.md) skill. `install.ps1` installs it with the agents.
+Opus where judgment or taste is the product, Sonnet for the token-heavy work of writing code, Haiku for mechanical work.
 
 ## Use
 
-Pick `Orchestrator` as the session's agent and ask for the whole task. It sends each part to the worker whose
-description fits, and does a part itself when none fits or when it is too small to brief (a one-line edit, the commit).
-The workers are subagents only, so the agent picker shows just `Orchestrator`.
+Pick `Orchestrator` as the session's agent and ask for the whole task.
+
+1. **Build**: it splits the task and runs the parts in parallel. Workers check themselves with the linter and type
+   checker.
+2. **Finish**: it compiles the whole, tries it, has the problems polished, then stops and delivers it to you.
+3. You say what to change, and it goes through 1 and 2 again.
+4. **Release**, when you say so: audit, fixes, full test suite, then the release itself.
+
+Tests are written only where a break would be costly or go unnoticed. The rules are in [dev](agents/dev.md).
 
 ## Install
-
-Copy the agent files and the skills they use into your global OpenCode folder:
 
 ```powershell
 ./install.ps1
 ```
 
-Or by hand: copy `agents/*.md` to `~/.config/opencode/agents/` and each folder in `skills/` to
-`~/.config/opencode/skills/`. OpenCode picks them up without a restart.
-
-Models use the `claude-agent` provider. Edit the `model:` line in each file if you use another provider.
+It copies `agents/*.md` and `skills/*` to `~/.config/opencode/`. An agent that was removed or renamed here stays there
+until you delete it. The agents rely on the global `~/.config/opencode/AGENTS.md` for how tests and builds are run.
 
 ## Add an agent
 
-1. Write `agents/<name>.md` (frontmatter + system prompt, see the [agents docs](https://opencode.ai/v2/docs/agents)).
-   Its `description` is what the orchestrator routes by: say what it does and its model.
+1. Write `agents/<name>.md` ([docs](https://opencode.ai/v2/docs/agents)). The orchestrator picks agents by their
+   `description`.
 2. Add a row to the table above.
-3. Run `./install.ps1`. It adds the agent to the orchestrator's allowed subagents, then installs everything.
+3. Run `./install.ps1`: it also adds the agent to the orchestrator's allowed subagents.

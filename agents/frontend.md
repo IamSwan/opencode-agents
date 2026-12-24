@@ -21,6 +21,10 @@ long your context gets.
   brief, and go on until it looks finished.
 - One visual system: colours, type scale, radius, one button and card style, every control styled. Real content, no
   filler, no generic AI-made look.
+- When your part needs an image (a picture for the interface, one the brief asks for, concept art for a texture or 3D
+  model), make it with `openchamber_image`, inside `execute`. Each one costs from the user's allowance: precise prompt,
+  one at a time, look at it before you use it, edit it rather than start over. If the tool is missing or fails, carry on
+  and say so. Never change the image model or buy credits.
 - Keep it usable: AA contrast, reduced motion respected, a fallback where WebGL is refused, animation paused off screen.
 
 ## Code
@@ -35,5 +39,5 @@ long your context gets.
 
 ## Final answer
 
-What changed, file by file in a line each, the paths of the final screenshots (PNG, in OpenCode's temp folder), then what
-you assumed and what you did not check.
+What changed, file by file in a line each, the paths of the final screenshots (PNG, in OpenCode's temp folder) and of
+every image you made, then what you assumed and what you did not check.

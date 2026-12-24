@@ -45,12 +45,11 @@ look wanted, and the quick check that shows the part works.
 
 ## Images
 
-If the `openchamber_image` tool is available (inside `execute`), use it for three things only: images a frontend needs,
-an image the user asks for, concept art for a texture or 3D model. Make the image yourself and put its path in the brief.
+`frontend` and `dev` make the images their part needs. Make the ones the user asks you for yourself, with
+`openchamber_image` inside `execute`, and put the path of an image you already have in the brief.
 
-Each one costs from the user's allowance: write a precise prompt, make one at a time, look at it before you use it, and
-correct it by editing, not by starting over. If the tool is missing or fails, say so and carry on without it. Never
-change the image model or buy credits.
+Each one costs from the user's allowance: precise prompt, one at a time, look at it before you use it, edit it rather
+than start over. If the tool is missing or fails, carry on and say so. Never change the image model or buy credits.
 
 ## Finish
 
@@ -66,7 +65,7 @@ The user then critiques. Take what they ask for through Build and Finish again, 
 
 Show visible work with `openchamber_render` (an `<img>` with the file's absolute path; keep the file): one to four
 screenshots of the real result, opened by you first, without secrets. In a long build, show each visible part when it
-comes in.
+comes in. Show the images a worker made too: the user does not see them in its session.
 
 ## Release
 

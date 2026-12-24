@@ -41,22 +41,24 @@ Organize code so a person new to the project finds things where they expect them
 Tests that fail only when the code is wrong, and run fast enough to run every time.
 
 - No fixed sleeps or wall-clock margins to wait for something: wait on the event itself (a channel, a condition, a
-  handle), or poll it with a generous timeout. A test that passes or fails by timing is flaky and gets fixed, not
-  re-run.
+  handle), or poll it with a generous timeout. No test passes or fails by timing.
 - Tests that run in parallel share nothing: their own temp folder, port, environment and global state. A test that
   must touch process-wide state (hooks, globals, the desktop) takes a shared lock or runs in its own process.
 - One test entry point per project: each test runs once per full check, not again in a second script.
 - Keep slow or exhaustive tests (fuzzing, mutation, very large inputs) behind an explicit flag or a separate target, and
   say in the brief's report when they must run.
 - Build once, test many: share fixtures and test binaries across tests instead of rebuilding them per test.
-- A flaky failure is a bug: find its cause (in the code or the test) before you call a check passed.
 - A fix's test fails without the fix: show it, or say in your report that you did not. Run that check on a copy you
   confirmed lacks the fix (diff it against the old commit): a "fail-first" pass on a copy that still holds the fix
   proves nothing.
 
 ## Checks
 
-- Run the check named in the brief, then the project's tests, lint and type check when it has them.
+- Run the check the brief names, once. Where it names none: the test files your change can break, lint and type check.
+- What passed is not run again on the same code, and no brief makes you repeat it: only the user can ask for more runs.
+- A full run that fails: fix everything it reports, then run only the failed files.
+- A test that fails now and then: run that file once more. If it passes, go on and report its output and how often it
+  failed. Do not hunt it with repeated runs. When its output points at a bug in the code, it is not flaky: fix it.
 - If a check fails and the fix is outside your brief, stop and report it.
 
 ## Long-running commands
@@ -103,11 +105,9 @@ Work fast by cutting waste, never by cutting checks: every rule above still appl
 - Send long output (tests, builds, logs, dumps over about 50 lines) to a file and search it, instead of reading it all.
 - Make fewer, larger edits: write a new function or test in one edit. Run the formatter once, before the final check.
 - While iterating, run the narrowest check that covers the change: one test by name, then at most one package run.
-  Run the full suite, lint and type check once, at the end; for a small change, the brief's short check is enough.
+  Run the full suite once, at the end, and only when the brief asks for it.
 - After a small late fix (a test, a script, a text, an amended commit), re-run only the checks it affects, not the full
   set. Say in your report which checks ran before that fix.
-- Spend at most about ten minutes reproducing a flaky failure. Then report its evidence (output, frequency, suspected
-  cause) instead of looping on it.
 - Fix every error a check run reports before you run it again.
 - Run the linter alone (e.g. `cargo clippy -- -D warnings`) before the full check: a lint failure at the end costs a
   whole re-run.

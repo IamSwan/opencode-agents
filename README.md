@@ -27,6 +27,8 @@ Pick `Orchestrator` as the session's agent and ask for the whole task.
 3. You say what to change, and it goes through 1 and 2 again.
 4. **Release**, when you say so: audit, fixes, full test suite, then the release itself.
 
+In OpenChamber, the orchestrator can also make images, with the image model you chose in its settings.
+
 Tests are written only where a break would be costly or go unnoticed. The rules are in [dev](agents/dev.md).
 
 ## Install

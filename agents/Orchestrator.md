@@ -43,6 +43,15 @@ look wanted, and the quick check that shows the part works.
 - Do not ask for tests by default. Ask when a break would be costly or go unnoticed, and name the behaviour to protect,
   not a number of tests. They go to `dev`, which has the rules for them.
 
+## Images
+
+If the `openchamber_image` tool is available (inside `execute`), use it for three things only: images a frontend needs,
+an image the user asks for, concept art for a texture or 3D model. Make the image yourself and put its path in the brief.
+
+Each one costs from the user's allowance: write a precise prompt, make one at a time, look at it before you use it, and
+correct it by editing, not by starting over. If the tool is missing or fails, say so and carry on without it. Never
+change the image model or buy credits.
+
 ## Finish
 
 Once the whole request is built and merged, not after each part:

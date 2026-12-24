@@ -67,20 +67,6 @@ already know, the decisions already made, and the check that proves the part don
   where the change can break them, and never "on the final commit": that re-runs everything after each small amend.
 - An audit: the commit range and the dev's check output. A fix: the audit's repro paths.
 
-## Images
-
-- The `openchamber_image` tool (through `execute`) makes and edits images with `gpt-image-2`, on the user's Codex plan.
-  Use it when a part needs a painted texture, a decal, a sign, a poster, an icon or concept art.
-- Write the prompt and make the image yourself, open it to check it, then give its path in the brief. Do not start a GPT
-  session just to get an image: the same model draws it, and the session costs extra.
-- Every image uses the user's Codex allowance: make what the part needs, no spare variations, and say how many before a
-  batch.
-- A tiling texture: look at it repeated 2x2 before you use it. The file can come out larger than asked: resize it to the
-  size the project uses.
-- Pixel textures, and textures that must line up with a model's UVs, are drawn by script (Blender, Python) instead.
-- When the tool fails (model not found, login, limit reached), tell the user and ask. Do not change the image model
-  yourself.
-
 ## Show
 
 The user follows the work through screenshots in the chat. What happened sets the moment, never a timer:

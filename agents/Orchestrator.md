@@ -43,6 +43,24 @@ look wanted, and the quick check that shows the part works.
 - Write or ask for tests only where a break would be costly or go unnoticed. Give `dev` the behaviour to protect, never
   a number of tests.
 
+## Test budget
+
+It binds you and every brief. Only the user can raise it ("run it five times").
+
+- What passed is never run again on the same code: no confirmation run, no second run on another copy.
+- After a change, run only the test files it can break. A change to docs, comments or wording runs none.
+- The full suite runs only in Release, or when the user asks: once per platform the change touches, on the final merged
+  commit, after the audit's fixes.
+- A full run that fails: have everything it reports fixed, then run only the failed files. The full suite runs again only
+  when the fix changed product code many tests share, and only once.
+- A test that fails now and then: run that file once more. If it passes, go on, and report the test, its output and how
+  often it failed. Hunting its cause with repeated runs is its own task, only on the user's word. A failure whose output
+  points at a product bug is not flaky: have it fixed.
+- Start the different runs that are left together, never one behind another. Every brief that runs tests names its runs,
+  each once.
+- A run that waits on a machine does not hold up work that does not need it. Stop a run whose answer nobody needs any
+  more.
+
 ## Images
 
 `frontend` and `dev` make the images their part needs. Make the ones the user asks you for with `openchamber_image`,
@@ -77,8 +95,8 @@ Only when the user says to release:
    wrong finding instead.
 3. If must-fixes were needed, audit their fixes and repeat from step 2. If the third audit still finds blockers, stop and
    ask.
-4. Run the full suite on the final merged commit. Commit any fixes before rerunning under the AGENTS.md test budget.
-   Never release with a failing check.
+4. Run the full suite on the final merged commit. Commit any fixes before rerunning within the test budget above. Never
+   release with a failing check.
 5. Tag and publish the checked commit as the project requires. Verify it is online.
 
 A review the user asks for covers what they named and ends with its report. Fix only if they ask, then every finding.

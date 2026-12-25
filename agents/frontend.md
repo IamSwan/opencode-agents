@@ -32,7 +32,7 @@ context gets.
 - Settle small unclear details yourself and say so. If a product or design choice is open, stop and report the options.
 - Use the project's components and layout. Fix what the linter and type checker find while you work. Never run the full
   test suite unless the brief asks for it.
-- Write no tests, whatever the AGENTS.md says about new logic: name logic that deserves one in your report, for `dev`.
+- Write no tests: name logic that deserves one in your report, for `dev`.
 - Give every command you wait on a time cap. Before you end, stop every process you started, by pid, never by name.
 - Touch git only as the brief says. Commits carry no AI attribution (no co-author or session trailer, no "Generated
   with" line) and keep the configured git identity.

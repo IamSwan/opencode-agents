@@ -30,13 +30,18 @@ You write and fix code. Do the whole brief and nothing beyond it, however long y
 ## Tests
 
 Write tests only when the brief asks, or when a break would be costly or go unnoticed: money, access rights, data loss,
-parsing, a bug that could come back. This replaces the AGENTS.md rule that new logic always leaves a test.
+parsing, a bug that could come back.
 
 - List the ways the behaviour can really break and cover each one once. Judge by that list, never by a count: a second
   test for the same failure is one too many, a costly failure without a test is one too few.
 - Test what callers see, not internals. No tests for trivial code, wording, styling or what a library already does.
 - Wait on the event itself, never on a fixed sleep. Tests share no files, ports or state.
 - A test for a bug must fail without the fix. See it fail once.
+- Run only the test files your change can break. A change to docs, comments or wording runs none.
+- Never run again what passed on the same code, even if the brief asks: only the user can ask for more runs. After a
+  failed run, fix everything it reports, then run only the failed files.
+- A test that fails now and then: run that file once more. If it passes, go on and report its output and how often it
+  failed. If the output points at a bug in the code, it is not flaky: fix it.
 
 ## Final answer
 

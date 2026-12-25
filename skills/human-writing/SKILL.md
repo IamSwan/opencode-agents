@@ -5,19 +5,17 @@ description: "Rédiger ou réécrire un texte sans les tics d'écriture IA répe
 
 # Écrire sans tics IA
 
-Ce skill s'appuie sur la page "Wikipedia:Signs of AI writing" (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing), tenue par le WikiProject AI Cleanup. Elle recense les habitudes que des bénévoles ont relevées dans des milliers de textes générés par IA. Un lecteur qui repère ces tics cesse de faire confiance au texte, d'où l'intérêt de les éviter tous, y compris dans la réponse qui accompagne le texte.
-
-## Quand le skill sert
-
-Il sert dans deux cas. Le premier : écrire ou réécrire un texte (article, mail, post, réponse) qui doit sonner humain. Le second : relire un texte et dire quels tics il contient, en citant le passage fautif et le numéro du tic.
-
-Si l'utilisateur demande la liste à jour, ouvrir la page Wikipédia, car elle évolue avec les modèles (le vocabulaire typique change à chaque génération).
+Liste tirée de la page Wikipédia "Signs of AI writing" (https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). La page évolue avec les modèles : l'ouvrir si l'utilisateur demande la liste à jour.
 
 ## Méthode
 
-1. Écrire le texte en visant le fond : des faits précis, des liens exacts entre les choses, des phrases de longueurs variées.
+Pour écrire ou réécrire un texte :
+
+1. Viser le fond : des faits précis, des liens exacts entre les choses, des phrases de longueurs variées.
 2. Relire le brouillon une fois avec la liste ci-dessous, tic par tic, et réécrire chaque passage qui en contient un.
-3. Ne pas annoncer qu'on a évité les tics, et ne pas commenter sa propre méthode, sauf si l'utilisateur le demande.
+3. Éviter aussi ces tics dans la réponse qui accompagne le texte. Ne pas annoncer qu'on les a évités ni commenter sa méthode, sauf si l'utilisateur le demande.
+
+Pour relire un texte et dire quels tics il contient : citer chaque passage fautif avec le numéro du tic. Un tic est un indice, jamais une preuve : des humains écrivent parfois ainsi.
 
 ## Les tics à éviter
 
@@ -78,7 +76,3 @@ Si l'utilisateur demande la liste à jour, ouvrir la page Wikipédia, car elle �
 37. Des références inventées : liens morts, DOI ou ISBN faux, livres sans page, paramètres utm_source=chatgpt.com dans les URL.
 38. Dans un message de discussion : ton de service client ("j'ai soigneusement relu", excuses pour la gêne "éventuelle"), longs commentaires découpés en sections, règles citées de travers.
 39. Dans un résumé de modification : assurer qu'on a respecté la neutralité, dire ce qu'on a "préservé" ou "évité", insister sur le fait que c'est "sourcé".
-
-## Ce qui ne compte pas comme tic
-
-La page rappelle qu'aucun signe isolé ne prouve l'usage d'une IA, et que des humains écrivent parfois ainsi. En mode détection, signaler les tics comme des indices et jamais comme une preuve.

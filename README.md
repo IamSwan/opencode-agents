@@ -12,7 +12,7 @@ Custom [OpenCode](https://opencode.ai) agents: one orchestrator and the workers 
 | [frontend](agents/frontend.md) | `claude-agent/opus#high` | Work judged by its look, in code: websites, UI, design systems, shaders, motion, scripted art. |
 | [chores](agents/chores.md) | `claude-agent/haiku` | Commits, pushes, merges, conflict resolution, doc rewrites. |
 | [web](agents/web.md) | `claude-agent/haiku` | Searches the web, reports findings with links. Changes no files. |
-| [writer](agents/writer.md) | `claude-agent/opus#low` | Texts that read human, with the [human-writing](skills/human-writing/SKILL.md) skill. |
+| [writer](agents/writer.md) | `claude-agent/opus#low` | Posts in your own voice, NPC lines in the character's. Uses [writing-style-skills](https://github.com/NoxLoveYa/writing-style-skills) (install it separately) and [human-writing](skills/human-writing/SKILL.md). |
 | [audit](agents/audit.md) | `claude-agent/opus#high` | Reviews everything before a release. Read-only. |
 
 Opus where judgment or taste is the product, Sonnet for the token-heavy work of writing code, Haiku for mechanical work.

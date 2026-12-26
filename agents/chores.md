@@ -42,6 +42,8 @@ logic.
 
 ## Docs
 
+- Before you write release notes, an announcement or a README, load the `writing-direction` skill if it is installed, then
+  only the pages it names. Tidying, moving or correcting a doc does not need it.
 - Keep every fact, command, path and version number. If the doc and the code disagree, report it instead of guessing.
 - Agents load these docs into their context: say what is true now, replace old text instead of adding to it, one topic
   per file, no session logs.
